@@ -6,3 +6,6 @@ for file_name, type in vim.fs.dir(plugins_dir) do
     require('custom.plugins.' .. module)
   end
 end
+
+-- Need to read better colors, its too ugly for now
+-- require('custom.plugins.kde-theme').setup()

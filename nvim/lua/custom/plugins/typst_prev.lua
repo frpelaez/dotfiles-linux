@@ -1,5 +1,7 @@
 local typst_jobs = {}
 
+local TYPST_MAIN = 'main.typ'
+
 local function toggle_typst_preview()
   local bufnr = vim.api.nvim_get_current_buf()
   local filepath = vim.api.nvim_buf_get_name(bufnr)
@@ -16,11 +18,13 @@ local function toggle_typst_preview()
   if typst_jobs[bufnr] then
     vim.fn.jobstop(typst_jobs[bufnr])
     typst_jobs[bufnr] = nil
-    vim.notify('Typst Watch stopped for ' .. filename, vim.log.levels.INFO)
+    vim.notify('typst watch stopped for ' .. filename, vim.log.levels.INFO)
     return
   end
 
-  local job_id = vim.fn.jobstart({ 'typst', 'watch', filepath, '--root', project_root }, {
+  local main_path = project_root .. '/' .. TYPST_MAIN
+
+  local job_id = vim.fn.jobstart({ 'typst', 'watch', main_path, '--root', project_root }, {
     cwd = file_dir,
     on_stderr = function(_, data)
       if data then
@@ -41,7 +45,7 @@ local function toggle_typst_preview()
   end
 
   typst_jobs[bufnr] = job_id
-  vim.notify('Typst Watch started for ' .. filename, vim.log.levels.INFO)
+  vim.notify('typst watch started for ' .. filename, vim.log.levels.INFO)
 
   vim.api.nvim_create_autocmd('BufDelete', {
     buffer = bufnr,
@@ -59,4 +63,4 @@ local function toggle_typst_preview()
   vim.fn.jobstart({ 'setsid', '/usr/bin/zathura', pdf_path }, { detach = true })
 end
 
-vim.api.nvim_create_user_command('ToggleTypstPreview', toggle_typst_preview, { desc = "Toggle 'typst' watch and open compiled pdf in with SumatraPDF" })
+vim.api.nvim_create_user_command('ToggleTypstPreview', toggle_typst_preview, { desc = "Toggle 'typst' watch and open compiled pdf in with zathura" })

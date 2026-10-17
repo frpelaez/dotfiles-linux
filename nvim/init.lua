@@ -11,6 +11,7 @@ require 'core.keymaps' -- global keymaps
 require 'core.autocommands' -- autocmds (yank hl, indent, colorscheme overrides…)
 require 'core.git' -- gitsigns + git keymaps
 require 'core.lsp' -- Mason · LSP · conform · blink.cmp · LuaSnip
+require 'core.colorschemes' -- colorschemes
 require 'custom.plugins.rust'
 
 -- ── Plugin manager helper ─────────────────────────────────────────────────
@@ -38,29 +39,16 @@ do
     },
   }
 
-  -- Colorscheme
-  vim.pack.add { gh 'folke/tokyonight.nvim' }
-  ---@diagnostic disable-next-line: missing-fields
-  require('tokyonight').setup {
-    styles = { comments = { italic = false, transparency = true } },
-    -- vim.cmd.colorscheme 'tokyonight-night',
-  }
-
-  vim.pack.add {
-    gh 'rose-pine/neovim',
-  }
-  require('rose-pine').setup {
-    styles = {
-      bold = true,
-      italic = false,
-      transparency = true,
-    },
-    highlight_groups = {
-      Visual = { bg = 'overlay', fg = 'NONE' },
-      VisualNOS = { bg = 'overlay' },
-    },
-  }
-  vim.cmd.colorscheme 'rose-pine-moon'
+  -- cmdline
+  -- vim.pack.add { gh 'rachartier/tiny-cmdline.nvim' }
+  -- vim.o.cmdheight = 0
+  -- local cmdline = require 'tiny-cmdline'
+  -- cmdline.setup {
+  --   on_reposition = cmdline.adapters.blink,
+  --   width = {
+  --     value = '70%',
+  --   },
+  -- }
 
   -- todo-comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -100,11 +88,17 @@ do
   --   },
   -- }
 
-  -- require('mini.cmdline').setup {
-  --   autocorrect = { enable = false },
-  -- }
-
   vim.pack.add { gh 'stevearc/dressing.nvim' }
+
+  vim.pack.add {
+    gh 'kevinhwang91/nvim-hlslens',
+  }
+  require('hlslens').setup()
+
+  vim.pack.add {
+    gh 'abecodes/tabout.nvim',
+  }
+  require('tabout').setup {}
 end
 
 -- ── Search & navigation (Telescope) ──────────────────────────────────────

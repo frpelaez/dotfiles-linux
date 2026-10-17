@@ -38,7 +38,8 @@ vim.api.nvim_create_autocmd('ColorScheme', {
     vim.api.nvim_set_hl(0, 'FloatTitle', { fg = '#ffffff', bold = true })
 
     -- Completion menu
-    vim.api.nvim_set_hl(0, 'Pmenu', { bg = '#1e1e2e', fg = '#cdd6f4' })
+    -- bg = '#1e1e2e'
+    vim.api.nvim_set_hl(0, 'Pmenu', { bg = '', fg = '#cdd6f4' })
     vim.api.nvim_set_hl(0, 'PmenuSel', { bg = '#a594f9', fg = '#1e1e2e', bold = true })
     vim.api.nvim_set_hl(0, 'PmenuSbar', { bg = '#1e1e2e' })
     vim.api.nvim_set_hl(0, 'PmenuThumb', { bg = '#585b70' })

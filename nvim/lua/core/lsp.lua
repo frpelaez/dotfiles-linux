@@ -72,7 +72,7 @@ local servers = {
   -- Add / uncomment servers you want Mason to install & enable:
   ols = {},
   clangd = {},
-  gopls = {},
+  -- gopls = {},
   black = {},
   ruff = {},
   pyrefly = {},
