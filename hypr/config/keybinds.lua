@@ -45,6 +45,8 @@ hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(launchPrefix .. BROWSER))
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(launchPrefix .. MUSIC))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(noctCall .. "panel-open control-center bluetooth"))
+hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-open control-center audio"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "launcher emoji"))
@@ -75,9 +77,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"),
 -------------------
 
 -- Screen Capture
-hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(noctCall .. "plugin:screen-toolkit colorPicker"))
-hl.bind("Print", hl.dsp.exec_cmd(noctCall .. "plugin:screen-toolkit annotate"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "plugin:screen-toolkit annotateWindow"))
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
+hl.bind("Print", hl.dsp.exec_cmd(noctCall .. "screenshot-annotate"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "annotate"))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(noctCall .. "plugin:screen-toolkit toggle"))
 
 -- Theming and Wallpaper
