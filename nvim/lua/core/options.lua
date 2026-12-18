@@ -48,6 +48,7 @@ o.listchars = { tab = '  ', trail = '·', nbsp = '_' }
 o.inccommand = 'split'
 o.winborder = 'rounded'
 o.fillchars = { eob = ' ' }
+o.termguicolors = true
 
 o.completeopt = 'menuone,fuzzy,nosort'
 
@@ -65,6 +66,9 @@ o.splitbelow = true
 
 -- Ask instead of failing on unsaved changes
 o.confirm = true
+
+-- Disable swapfiles
+o.swapfile = false
 
 -- Shell (Windows)
 -- vim.o.shell = 'pwsh.exe'

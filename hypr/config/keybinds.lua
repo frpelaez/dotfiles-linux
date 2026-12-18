@@ -47,6 +47,7 @@ hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(launchPrefix .. MUSIC))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(noctCall .. "panel-open control-center bluetooth"))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "panel-open control-center audio"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(noctCall .. "panel-open control-center notifications"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "launcher emoji"))
@@ -113,8 +114,6 @@ hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special" }))
 hl.bind(mainMod .. " + S", hl.dsp.workspace.toggle_special())
 
------------------------
----- NOTIFICATIONS ----
------------------------
-
-hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(noctCall .. "notifications toggleHistory"))
+-- Power profiles
+hl.bind(mainMod .. " + ALT + Left", hl.dsp.exec_cmd(noctCall .. "power-cycle prev"))
+hl.bind(mainMod .. " + ALT + Right", hl.dsp.exec_cmd(noctCall .. "power-cycle next"))
