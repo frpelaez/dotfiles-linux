@@ -1,7 +1,7 @@
 source ~/.config/zsh/cachyos-config.zsh
 
 # Aliases
-alias gs="git status --short"
+alias gs="git status --short --branch"
 
 # Development tools
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH"
