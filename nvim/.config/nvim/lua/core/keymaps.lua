@@ -47,3 +47,9 @@ map('v', '<A-k>', ":m '<-2<CR>gv=gv", { noremap = true, silent = true, desc = 'M
 
 -- ── Typst ──────────────────────────────────────────────────────────────────
 map('n', '<leader>tp', ':ToggleTypstPreview<CR>', { desc = '[T]oggle Typst [P]review' })
+
+-- ── Multicursor ──────────────────────────────────────────────────────────────────
+local multicursor = require 'custom.plugins.multicursor'
+map('n', '<A-j>', function() multicursor.add_cursor_in_direction(1) end, { desc = 'Add multicursor below' })
+map('n', '<A-k>', function() multicursor.add_cursor_in_direction(-1) end, { desc = 'Add multicursor above' })
+map('n', '<leader>mc', multicursor.clear, { desc = 'Clear multicursors' })
